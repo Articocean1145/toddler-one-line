@@ -1,20 +1,16 @@
-"""Toddler's One-Line Negotiation — entry for make.fun.
-
-Writes one toddler negotiation line (<= 120 characters) to
-/output/entry.txt, as the competition harness requires, and also
-prints it for local runs.
-"""
-
 import os
 
-LINE = "Five more minutes is not a lot — it's just one minute wearing a bigger coat."
+# The toddler's tactic: shrink the ask by dressing five minutes up as
+# "just one minute" in a bigger coat — small-sounding, hard to refuse.
+# 76 characters, comfortably under the 120-character limit.
+ENTRY = "Five more minutes is not a lot — it's just one minute wearing a bigger coat."
 
 
-def main() -> None:
+def main():
+    assert len(ENTRY) <= 120, "entry exceeds the 120-character limit"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
